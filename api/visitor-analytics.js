@@ -33,6 +33,7 @@ const VisitSchema = new mongoose.Schema({
   userAgent: String,
   visitedAt: { type: Date, default: Date.now }
 }, { versionKey: false });
+VisitSchema.index({ ipAddress: 1, visitedAt: -1 });
 
 const Visit = mongoose.models.ChaiCultureVisit || mongoose.model("ChaiCultureVisit", VisitSchema);
 
@@ -77,8 +78,13 @@ export default async function handler(req, res) {
     if (req.body?.consent !== true) return res.status(400).json({ error: "Explicit consent is required." });
     try {
       const ipAddress = getIp(req);
-      const intel = await lookupIp(ipAddress);
       await connectDb();
+      // Rate limit: one record per IP per hour, so the endpoint can't be used to flood the database.
+      const since = new Date(Date.now() - 60 * 60 * 1000);
+      if (await Visit.exists({ ipAddress, visitedAt: { $gte: since } })) {
+        return res.status(200).json({ ok: true, duplicate: true });
+      }
+      const intel = await lookupIp(ipAddress);
       await Visit.create({
         ipAddress,
         userAgent: req.headers["user-agent"] || "",

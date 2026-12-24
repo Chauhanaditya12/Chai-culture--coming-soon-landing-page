@@ -26,8 +26,8 @@ export default function VisitorAnalytics() {
   }, []);
 
   return (
-    <p className="mt-4 text-xs text-brand-brown/60">
-      We record your IP address, browser details, visit time and approximate location for analytics.
+    <p className="mt-4 max-w-md text-xs text-brand-brown/60">
+      We record your IP address, browser details, visit time and approximate location for analytics. Your IP address is sent to a third-party lookup service (ipwho.is) to work out the location.
     </p>
   );
 }

@@ -20,7 +20,7 @@ function App() {
           <Hero />
           <EmailForm />
         </main>
-        <footer className="animate-fade-in-up" style={{ animationFillMode: 'backwards', animationDelay: '1s' }}>
+        <footer className="flex flex-col items-center animate-fade-in-up" style={{ animationFillMode: 'backwards', animationDelay: '1s' }}>
           <SocialLinks />
           <VisitorAnalytics />
         </footer>
